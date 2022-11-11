@@ -16,3 +16,21 @@ Each Add-on has its own folder inside **data/addons**, with its assets organized
 * **scripts**, containing scripts in `.lua` format.
 
 This structure allows each add-on to reach for its own assets easily, since there is no direct file access available for scripts. Support for more asset types and asset sharing may be added in future updates.
+
+# Scripting
+
+NSF provides programming capabilities through Lua scripts. Lua is a simple but powerful scripting language made (in Brazil btw) with stuff like add-ons in mind, so it's not uncommon to see it used in games and other software where the user can write plugins for them.
+
+You can learn about Lua's syntax and common practices in [TutorialsPoint](https://www.tutorialspoint.com/lua/index.htm). Following any tutorials on YouTube should also do the trick.
+
+At the moment DS-addons counts with a subset of Lua 5.2, provided by [this fork of Luaj](https://github.com/asiekierka/luaj). The following Lua modules are available:
+
+* Lua stock functions + `require` (with reach limited to the add-ons folder).
+* `bit32` for bitwise operations.
+* `table` for array/list/map processing and parameter (un)packing.
+* `string` for text processing and basic regex search.
+* `math` for, well, doing maths.
+
+Modules like `debug`, `os` and `io` are not available. Also, some additional functions and modules may be introduced in future versions in order to fill the gap between the capabilities of Lua and Java.
+
+In order to edit Lua scripts, programs like [Notepad++](https://notepad-plus-plus.org/) or [Visual Studio Code](https://code.visualstudio.com/) (with plugins) should work just fine.

@@ -1,4 +1,3 @@
-# NfmM DS-addons wiki
 Welcome to the _Need for Madness Multiplayer: DS-addons pack_ wiki!
 
 In these pages you will find information about certain features of the client available for players like you to build your own stuff with:

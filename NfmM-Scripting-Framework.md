@@ -27,7 +27,7 @@ At the moment DS-addons counts with a subset of Lua 5.2, provided by [this fork 
 
 * Lua stock functions + `require` (with reach limited to the add-ons folder).
 * `bit32` for bitwise operations.
-* `table` for array/list/map processing and parameter (un)packing.
+* `table` for table/list/map processing and parameter (un)packing.
 * `string` for text processing and basic regex search.
 * `math` for, well, doing maths.
 
@@ -39,52 +39,18 @@ In order to edit Lua scripts, programs like [Notepad++](https://notepad-plus-plu
 
 NfmM DS-addons will search for custom add-ons during game startup, taking note of which ones are present and what services they are registering. They may also be reloaded or selectively enabled/disabled by the player through a dedicated menu.
 
-Each add-on is expected to have the files `addon.properties` and `scripts/main.lua` for it to be acknowledged and listed. The main script will be loaded and executed right before the prompt to start the game is shown, and will be discarded after the game is over.
+Each add-on is expected to have the files `addon.properties` and `scripts/main.lua` for it to be acknowledged and listed. The main script will be loaded and executed right before the prompt to start the game is shown, and will be discarded once the game is over.
+
+Your script may define any variables and functions you see fit. These will remain visible to itself and won't be shared with other scripts, unless you export them in the usual Lua fashion via modules, the `require` function and that stuff.
 
 ## Callbacks
 
-During the game, certain functions from your script will be called. Your script is not required to have them all, they're just needed if you're going to do something at the time they're supposed to be called:
+During the game, certain functions from your script will be called. Your script is not required to have them all, they're just needed if you're going to do something at the time they're supposed to be called.
 
-### onLoad()
+The full list of callbacks is available [here](https://github.com/DragShot/ds-addons-files/wiki/NSF:-Callbacks).
 
-Called once when your script is being loaded. Take the time to load any data and assets you need like fonts and images here, as these operations take time and thus will not go unnoticed unless they're done while the game is loading.
+## Functions
 
-### onUnload()
+NSF also provides functions of its own for usage in your scripts. These will allow your add-on to load assets and paint stuff on screen, among other things. Keep on mind that these functions, while present, are not enforced at any time; so be careful not to overwrite them, unless you're certain you can replace or improve their functionality for yourself.
 
-Called once when your script is about to be unloaded. You may do some final arrangements here, like saving data. At the moment there's not much more use for it since any assets will be automatically released once your script is unloaded, but new utility may appear in the future so it's here anyway.
-
-### onUpdate(elapsed: number)
-
-Called on every game processing tick. This usually happens once every 47ms, that is roughly 21 ticks per second. You may do some processing here if needed.
-
-**Parameters:**
-
-* `elapsed` the time in milliseconds since the last update.
-
-### paint()
-
-Called on every frame render, after the processing is done. If your add-on has no specific function like being a HUD skin, you may paint some stuff on screen here using the many functions provided by the framework.
-
-There are also some callbacks specific to add-ons providing HUD skins:
-
-### paintStatusHUD(damage: number, power: number)
-
-Called when your HUD skin has been selected for displaying the damage/power HUD gadget. Paint it here using your assets and the many functions provided by the framework.
-
-**Parameters:**
-
-* `damage` the amount of damage the focused car has received. Ranges from `0.0` to `1.0`, any values from this limit onward mean the car is good as wasted.
-* `power` the amount of power the focused car has. Ranges from `0.0` to `1.0`, where this limit means full power.
-
-### paintPositionHUD(lap: number, nlaps: number, wasted: number, maxwasted: number, position: number, delay: number)
-
-Called when your HUD skin has been selected for displaying the lap/position HUD gadget. Paint it here using your assets and the many functions provided by the framework.
-
-**Parameters:**
-
-* `lap` the current lap the focused player is in. Starts from `1` and goes up as more laps are completed.
-* `nlaps` the amount of laps the current game has. The first player to go into lap `nlaps + 1` wins the race.
-* `wasted` the amount of players who have been wasted so far. This usually accounts for all eliminations, but some game modes might change this criteria.
-* `maxwasted` the amount of players to get wasted before a game over is declared. This is usually equal to the total amount of players minus one, but some game modes might change this criteria.
-* `position` the position of the focused player in the race. Ranges from `1` (first) onward.
-* `delay` the delay the focused player has in a multiplayer game, measured in milliseconds. If it's not applicable or unknown, you'll get a `-1` here, in this case skins are not expected to display anything.
+The full list of functions is available [here](https://github.com/DragShot/ds-addons-files/wiki/NSF:-Functions).

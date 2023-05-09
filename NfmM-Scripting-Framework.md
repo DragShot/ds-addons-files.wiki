@@ -36,8 +36,9 @@ At the moment DS-addons counts with a subset of Lua 5.2, provided by [this fork 
 * `table` for table/list/map processing and parameter (un)packing.
 * `string` for text processing and basic regex search.
 * `math` for, well, doing maths.
+* `os` for time checking. Functions `execute()`, `exit()`, `getenv()`, `setenv()`, `remove()`, `rename()` and `tmpname()` are not included.
 
-Modules like `debug`, `os` and `io` are not available. Also, some additional functions and modules may be introduced in future versions in order to fill the gap between the capabilities of Lua and Java.
+Modules like `debug` and `io` are not available. Also, some additional functions and modules may be introduced in future versions in order to fill the gap between the capabilities of Lua and Java.
 
 In order to edit Lua scripts, programs like [Notepad++](https://notepad-plus-plus.org/) or [Visual Studio Code](https://code.visualstudio.com/) (with plugins) should work just fine.
 

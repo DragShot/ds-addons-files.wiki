@@ -116,3 +116,61 @@ local sectionLabel = 'Chat':rpad(24, ' -');         --> 'Chat - - - - - - - - - 
 --Sometimes it truncates the end
 'StupidTotallyHackedNickname':rpad(16);             --> 'StupidTotallyHac'
 ```
+
+## String Unicode alternatives
+
+Due to Lua's nature of handling strings of text byte by byte as if it were ASCI encoded, and Java's default to UTF-8 when it comes to encoding text into bytes, some methods like `len()`, `sub()` and `reverse()` can yield unexpected results when there are any special characters in the text. Even Java itself struggles to handle modern characters like emojis, since those don't fit under 16 bits anymore.
+
+The following functions are safer replacements that should give correct results even with Unicode-only characters in the mix, and those are oftentimes found in user content like nicknames, asset codes or messages. They have been added to the `string` metatable as well.
+
+### string.utf_len(this: string): int
+
+Returns the length of the given text in Unicode codepoints. A single codepoint might be equal to one, two or four UTF bytes in memory, or one or two 16-bit chars in Java.
+
+**Example:**
+```lua
+local word = 'Murciélago';
+-- Left is Lua bytes, right is Unicode codepoints
+print(string.len(word), string.utf_len(word)); --> 11 10
+-- or --
+print(word:len(), word:utf_len());             --> 11 10
+```
+
+### string.utf_sub(this: string, start: int[, end: int]): string
+
+Returns a portion of the given string, from the `start` position to the end of the string (tops at `end` if it's defined). Negative positions are interpreted as seeking from the end backwards. Unlike `sub()`, this function counts in codepoints instead of bytes.
+
+**Example:**
+```lua
+local word = 'Murciélago';
+-- Left is Lua bytes, right is Unicode codepoints
+print(string.sub(word, 7), string.utf_sub(word, 7)); --> ?ago lago
+-- or --
+print(word:sub(7), word:utf_sub(7));                 --> ?ago lago
+```
+
+### string.utf_reverse(this: string): string
+
+Returns a copy of the given string with its characters reversed, but respecting the order in multi-byte codepoints.
+
+**Example:**
+```lua
+local word = 'Murciélago';
+-- Left is Lua bytes, right is Unicode codepoints
+print(string.reverse(word), string.utf_reverse(word)); --> ogal?icruM ogaléicruM
+-- or --
+print(word:reverse(), word:utf_reverse());             --> ogal?icruM ogaléicruM
+```
+
+### string.utf_charAt(this: string, index: int): string
+
+Returns the character at a given position. Except it's a Unicode codepoint, so it could be one or more bytes.
+
+**Example:**
+```lua
+local word = 'Murciélago';
+-- Left is Lua bytes, right is Unicode codepoints
+print(string.sub(word, 6, 6), string.utf_charAt(word, 6)); --> ? é
+-- or --
+print(word:sub(6, 6), word:utf_charAt(6));                 --> ? é
+```

@@ -117,7 +117,66 @@ local sectionLabel = 'Chat':rpad(24, ' -');         --> 'Chat - - - - - - - - - 
 'StupidTotallyHackedNickname':rpad(16);             --> 'StupidTotallyHac'
 ```
 
-## String Unicode alternatives
+## Math extensions
+
+These functions have been added to the `math` metatable. Their purpose is to fill a few gaps, and ease some operations that are common in Nfm graphics and processing.
+
+### math.round(value: number): int
+
+Returns the nearest integer value to the given number, assuming it has decimals.
+
+> Funnily enough, Lua does not include an implementation of `round()` by default, and the reason for it is kind of funny if you look it up. Anyway, I'm just bridging Java's own implementation of it and calling it a day.
+
+**Example:**
+```lua
+print(player.power);                                --> 0.718602
+local pow_percent = math.round(player.power * 100); --> 72
+```
+
+### math.clamp(value: number, min: number, max: number): number
+
+Returns the given value if and only if it sits between the `mix` and `max` limits given. Otherwise it will return the closest of the two limits.
+
+**Example:**
+```lua
+local color_red = pol.red + (snap[0] * 100); --> 261
+color_red = math.clamp(color_red, 0, 255);   --> 255
+```
+
+### math.cbrt(value: number): number
+
+Returns the cubic radix of a given value.
+
+**Example:**
+```lua
+local radix = math.cbrt(8); --> 2
+```
+
+### math.fsin(angle: number): number
+
+Variant of `sin()` that uses a lookup table and accepts angles in degrees, just like the one the game uses internally to speed things up. Unlike the game's own implementation, this function provides a moderate degree of decimal precision on its input.
+
+**Example:**
+```lua
+local px, py, pox, poy = 400, 51, 0, 0;
+pox = px - (math.fsin(angle - 180) * 19);
+```
+
+### math.fcos(angle: number): number
+
+Variant of `cos()` that uses a lookup table and accepts angles in degrees, just like the one the game uses internally to speed things up. Unlike the game's own implementation, this function provides a moderate degree of decimal precision on its input.
+
+**Example:**
+```lua
+local px, py, pox, poy = 400, 51, 0, 0;
+poy = py - (math.fcos(angle - 180) * 19);
+```
+
+### math.ftan(angle: number): number
+
+Variant of `tan()` that uses a lookup table and accepts angles in degrees, in order to speed things up. The game does not have anything like this, tho. This function was added for the sake of completeness.
+
+## Unicode support functions
 
 Due to Lua's nature of handling strings of text byte by byte as if it were ASCI encoded, and Java's default to UTF-8 when it comes to encoding text into bytes, some methods like `len()`, `sub()` and `reverse()` can yield unexpected results when there are any special characters in the text. Even Java itself struggles to handle modern characters like emojis, since those don't fit under 16 bits anymore.
 

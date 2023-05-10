@@ -66,10 +66,53 @@ Splits the given string into several portions of text (substrings) using the con
 ```lua
 local tags = string.split('racing|teamplay|recharged', '|'); --> ['racing', 'teamplay', 'recharged']
 -- or --
-local tags = 'racing|teamplay|recharged':split('|'); --> ['racing', 'teamplay', 'recharged']
+local tags = 'racing|teamplay|recharged':split('|');         --> ['racing', 'teamplay', 'recharged']
 
-[[Using limit]]
-'|a|b|c||':split('|'); --> [, 'a', 'b', 'c', ,]
+--Using limit
+'|a|b|c||':split('|');    --> [, 'a', 'b', 'c', ,]
 '|a|b|c||':split('|', 3); --> [, 'a', 'b|c||']
 '|a|b|c||':split('|', 0); --> [, 'a', 'b', 'c']
+```
+
+### string.trim(this: string): string
+
+Returns a copy of the given string with any leading or trailing spaces removed.
+
+**Example:**
+```lua
+local message = ' Anyone create plz?  ';
+
+message = string.trim(message); --> 'Anyone create plz?'
+-- or --
+message = message:trim();       --> 'Anyone create plz?'
+```
+
+### string.lpad(this: string, length: int[, filler: string = ' ']): string
+
+Returns a copy of the given string that is `length` in size. If the given string is shorter, either a bunch of whitespaces or the contents of `filler` will be used to close the gap from the left. If the given string is longer, it will be truncated from the start.
+
+**Example:**
+```lua
+local speed = tostring(player.speed);          --> 24
+
+local speedLabel = string.lpad(speed, 3, '0'); --> '024'
+-- or --
+local speedLabel = speed:lpad(3, '0');         --> '024'
+
+--Sometimes it truncates the start
+'StupidTotallyHackedNickname':lpad(16);        --> 'lyHackedNickname'
+```
+
+### string.rpad(this: string, length: int[, filler: string = ' ']): string
+
+Works the same as `lpad()` except it either fills at the right or truncates the end of the text.
+
+**Example:**
+```lua
+local sectionLabel = string.rpad('Chat', 24, ' -'); --> 'Chat - - - - - - - - - -'
+-- or --
+local sectionLabel = 'Chat':rpad(24, ' -');         --> 'Chat - - - - - - - - - -'
+
+--Sometimes it truncates the end
+'StupidTotallyHackedNickname':rpad(16);             --> 'StupidTotallyHac'
 ```

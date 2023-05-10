@@ -38,7 +38,7 @@ At the moment DS-addons counts with a subset of Lua 5.2, provided by [this fork 
 * `math` for, well, doing maths.
 * `os` for time checking. Functions `execute()`, `exit()`, `getenv()`, `setenv()`, `remove()`, `rename()` and `tmpname()` are not included.
 
-Modules like `debug` and `io` are not available. Also, some additional functions and modules may be introduced in future versions in order to fill the gap between the capabilities of Lua and Java.
+Modules like `debug` and `io` are not available. Also, some [additional functions and modules](https://github.com/DragShot/ds-addons-files/wiki/NSF:-Lua-Extensions) are available in order to fill the gap between the capabilities of Lua and Java.
 
 In order to edit Lua scripts, programs like [Notepad++](https://notepad-plus-plus.org/) or [Visual Studio Code](https://code.visualstudio.com/) (with plugins) should work just fine.
 
@@ -63,4 +63,4 @@ Keep on mind however that the functions provided by the framework, while present
 If you would like to reuse functions from another script, or you'd like to have more than one script in your add-on running at the same time and handling callbacks, you have some options:
 
 * Use `require` to import Lua modules from some other script in your add-on. It's as simple as calling `require` with the name of the script you want to import during the startup of the main one, like `json = require('json')`. No file extension is required.
-* Use `loadScript()` in order to load another script from your mod, it will run independently from the main one, handling its own callbacks. You may use this, for instance, in order to provide more than one skin at once, or in combo with `require` in order to provide different variants of the same skin.
+* Use `loadScript()` in order to load another script from your add-on, it will run independently from the main one, handling its own callbacks. You may use this, for instance, in order to provide more than one skin at once, or in combo with `require` in order to provide different variants of the same skin.

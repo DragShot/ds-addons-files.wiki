@@ -152,6 +152,16 @@ Returns the cubic radix of a given value.
 local radix = math.cbrt(8); --> 2
 ```
 
+### math.hypot(x: number, y: number): number
+
+Performs the classic hypotenuse formula, in a relatively fast and safe way, on the given `x` and `y` values; returning what's basically the result of `sqrt(pow(x, 2) + pow(y, 2))`. This can be quite useful for calculating distances between two points in a plane.
+
+**Example:**
+```lua
+--Horizontal distance, commonly used in Arrow skins with such information
+local dist = math.hypot(opponent.xpos - player.xpos, opponent.zpos - player.zpos);
+```
+
 ### math.fsin(angle: number): number
 
 Variant of `sin()` that uses a lookup table and accepts angles in degrees, just like the one the game uses internally to speed things up. Unlike the game's own implementation, this function provides a moderate degree of decimal precision on its input.

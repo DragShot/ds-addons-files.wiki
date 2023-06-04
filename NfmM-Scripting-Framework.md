@@ -40,8 +40,9 @@ At the moment DS-addons counts with a subset of Lua 5.2, provided by [this fork 
 
 Modules like `debug` and `io` are not available. Also, some additional functions and modules are available in order to fill the gap between the capabilities of Lua and Java:
 
-* `string` has been augmented with [more functions](https://github.com/DragShot/ds-addons-files/wiki/NSF:-Lua-Extensions#string-extensions), and some [variants](https://github.com/DragShot/ds-addons-files/wiki/NSF:-Lua-Extensions#unicode-support-functions) of existing functions that work well with Unicode text.
+* `string` has been augmented with [more functions](https://github.com/DragShot/ds-addons-files/wiki/NSF:-Lua-Extensions#string-extensions).
 * `math` has been augmented with [more functions](https://github.com/DragShot/ds-addons-files/wiki/NSF:-Lua-Extensions#math-extensions), and [fast variants](https://github.com/DragShot/ds-addons-files/wiki/NSF:-Lua-Extensions#mathfsinangle-number-number) of `sin()`, `cos()` and `tan()`.
+* `utf8` has been backported from [Lua 5.4](https://www.lua.org/manual/5.4/manual.html#6.5) for Unicode-specific text processing. It includes [more functions](https://github.com/DragShot/ds-addons-files/wiki/NSF:-Lua-Extensions#unicode-support-functions) than its vanilla counterpart.
 
 In order to edit Lua scripts, programs like [Notepad++](https://notepad-plus-plus.org/) or [Visual Studio Code](https://code.visualstudio.com/) (with plugins) should work just fine.
 

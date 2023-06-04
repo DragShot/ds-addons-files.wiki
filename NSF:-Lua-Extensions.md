@@ -186,7 +186,7 @@ poy = py - (math.fcos(angle - 180) * 19);
 
 Variant of `tan()` that uses a lookup table and accepts angles in degrees, in order to speed things up. The game does not have anything like this, tho. This function was added for the sake of completeness.
 
-## Unicode support functions
+## Unicode support module
 
 Due to Lua's nature of handling strings of text byte by byte as if they were encoded in ANSI, and Java's default to UTF-8 when it comes to encoding text into bytes, some methods like `len()`, `sub()` and `reverse()` can yield unexpected results when there are any special characters in the text. Those are oftentimes found in user content like nicknames, asset codes or messages.
 
@@ -203,9 +203,20 @@ Receives zero or more `codepoints` as integers. Returns a string with the UTF-8 
 local word = utf8.char(0x4D, 0x75, 0x72, 0x63, 0x69, 0xE9, 0x6C, 0x61, 0x67, 0x6F); --> 'Murciélago'
 ```
 
+### utf8.codepoint(text: string[, start: int[, end: int[, lax: boolean]]]): int...
+
+Returns the codepoints UTF-8 codepoints (as integers) present in the given `text`. You may optionally define a range of bytes to scan for the start of UTF-8 sequences (from `start` to `end`). It raises an error if it meets any invalid byte sequence.
+
+**Example:**
+```lua
+local word = 'Murciélago';
+utf8.codepoint(word, 6);    --> 233
+utf8.codepoint(word, 2, 6); --> 117, 114, 99, 105, 233
+```
+
 ### utf8.codes(text: string[, lax: boolean]): function
 
-Returns an iterator function for all of the UTF-8 codepoints (as integers) present in the given `text`. It raises an error if it meets any invalid byte sequence.
+Returns an iterator function for all of the UTF-8 codepoints (as integers) present in the given `text`. A single codepoint might be equal to one, two or four UTF bytes in memory, or one or two 16-bit chars in Java. It raises an error if it meets any invalid byte sequence.
 
 **Example:**
 ```lua
@@ -217,13 +228,43 @@ end
 
 ### utf8.len(text: string[, start: int[, end: int[, lax: boolean]]]): int
 
-Returns the length of the given `text` in Unicode codepoints. You may optionally define a range of bytes to scan (from `start` to `end`). A single codepoint might be equal to one, two or four UTF bytes in memory, or one or two 16-bit chars in Java.
+Returns the length of the given `text` in Unicode codepoints. Each codepoint might occupy one or more bytes in memory, making this result different from what you'd get out of `string.len()`. You may optionally define a range of bytes to scan (from `start` to `end`).
 
 **Example:**
 ```lua
 local word = 'Murciélago';
 -- Left is Lua bytes, right is Unicode codepoints
 print(string.len(word), utf8.len(word)); --> 11 10
+```
+
+### utf8.offset(text: string, n: int[, i: int]): int
+
+Returns the position in bytes where the encoding of the `n`-th character of a given `text` (counting from position `i`) starts. If the specified character is neither in the subject nor right after its end, the function returns `nil`.
+
+* If `n` is negative, the characters are counted backwards from position `i`, where `i` defaults to `#text + 1`.
+* If `n` is positive, the characters are counted forwards from position `i`, where `i` defaults to `1`.
+* if `n` is zero, the function will instead return the start of the encoding of the character that contains the `i`-th byte of `text`.
+
+**Example:**
+```lua
+local word = 'Murciélago';
+utf8.offset(word, 7); --> 8 (7th char starts at byte 8)
+utf8.offset(word, -5); --> 6 (5th last char starts at the 6th last byte)
+utf8.offset(word, 0, 7); --> 6 (The char present in byte 7 started at byte 6)
+```
+
+## Unicode support extensions
+
+### utf8.chars(text: string[, lax: boolean]): function
+
+Returns an iterator function for all of the UTF-8 characters (as substrings) present in the given `text`. It raises an error if it meets any invalid byte sequence.
+
+**Example:**
+```lua
+local word = 'Murciélago';
+for pos, ch in utf8.chars(word) do
+    print('['..pos..'] Char: '..ch..' (#'..utf8.codepoint(cp)..')'); --> '[1] Char: M (#77)', '[2] Char: u (#117)', ...
+end
 ```
 
 ### utf8.sub(text: string, start: int[, end: int]): string

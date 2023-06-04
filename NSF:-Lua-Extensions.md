@@ -125,7 +125,7 @@ These functions have been added to the `math` metatable. Their purpose is to fil
 
 Returns the nearest integer value to the given number, assuming it has decimals.
 
-> Funnily enough, Lua does not include an implementation of `round()` by default, and the reason for it is kind of funny if you look it up. Anyway, I'm just bridging Java's own implementation of it and calling it a day.
+> Lua does not include an implementation of `round()` by default, and the reason for it is kind of funny if you look it up. Anyway, I'm just bridging Java's own implementation of it and calling it a day.
 
 **Example:**
 ```lua
@@ -188,50 +188,67 @@ Variant of `tan()` that uses a lookup table and accepts angles in degrees, in or
 
 ## Unicode support functions
 
-Due to Lua's nature of handling strings of text byte by byte as if it were ASCI encoded, and Java's default to UTF-8 when it comes to encoding text into bytes, some methods like `len()`, `sub()` and `reverse()` can yield unexpected results when there are any special characters in the text. Even Java itself struggles to handle modern characters like emojis, since those don't fit under 16 bits anymore.
+Due to Lua's nature of handling strings of text byte by byte as if they were encoded in ANSI, and Java's default to UTF-8 when it comes to encoding text into bytes, some methods like `len()`, `sub()` and `reverse()` can yield unexpected results when there are any special characters in the text. Those are oftentimes found in user content like nicknames, asset codes or messages.
 
-The following functions are safer replacements that should give correct results even with Unicode-only characters in the mix, and those are oftentimes found in user content like nicknames, asset codes or messages. They have been added to the `string` metatable as well.
+Lua 5.3 introduced the `utf8` module, with functions useful for handling multibyte Unicode characters encoded in UTF-8. Said module has been ported, and some extra functions have been added. These are safer replacements for their `string` counterparts that should give correct results even with Unicode-only characters in the mix.
 
-### string.utf_len(this: string): int
+> Some of these functions have an optional `lax` parameter. In all of those cases, setting it to `true` allows for unknown or invalid codepoints to be returned, if they're present. Otherwise, an error might be thrown.
 
-Returns the length of the given text in Unicode codepoints. A single codepoint might be equal to one, two or four UTF bytes in memory, or one or two 16-bit chars in Java.
+### utf8.char(codepoints: int...): string
+
+Receives zero or more `codepoints` as integers. Returns a string with the UTF-8 representation of said codepoints.
+
+**Example:**
+```lua
+local word = utf8.char(0x4D, 0x75, 0x72, 0x63, 0x69, 0xE9, 0x6C, 0x61, 0x67, 0x6F); --> 'Murciélago'
+```
+
+### utf8.codes(text: string[, lax: boolean]): function
+
+Returns an iterator function for all of the UTF-8 codepoints (as integers) present in the given `text`. It raises an error if it meets any invalid byte sequence.
+
+**Example:**
+```lua
+local word = 'Murciélago';
+for pos, cp in utf8.codes(word) do
+    print('['..pos..'] Char: '..utf8.char(cp)..' (#'..cp..')'); --> '[1] Char: M (#77)', '[2] Char: u (#117)', ...
+end
+```
+
+### utf8.len(text: string[, start: int[, end: int[, lax: boolean]]]): int
+
+Returns the length of the given `text` in Unicode codepoints. You may optionally define a range of bytes to scan (from `start` to `end`). A single codepoint might be equal to one, two or four UTF bytes in memory, or one or two 16-bit chars in Java.
 
 **Example:**
 ```lua
 local word = 'Murciélago';
 -- Left is Lua bytes, right is Unicode codepoints
-print(string.len(word), string.utf_len(word)); --> 11 10
--- or --
-print(word:len(), word:utf_len());             --> 11 10
+print(string.len(word), utf8.len(word)); --> 11 10
 ```
 
-### string.utf_sub(this: string, start: int[, end: int]): string
+### utf8.sub(text: string, start: int[, end: int]): string
 
-Returns a portion of the given string, from the `start` position to the end of the string (tops at `end` if it's defined). Negative positions are interpreted as seeking from the end backwards. Unlike `sub()`, this function counts in codepoints instead of bytes.
+Returns a portion of the given `text`, from the `start` position to the end of the string (tops at `end` if it's defined). Negative positions are interpreted as seeking from the end backwards. Unlike `string.sub()`, this function counts in codepoints instead of bytes.
 
 **Example:**
 ```lua
 local word = 'Murciélago';
 -- Left is Lua bytes, right is Unicode codepoints
-print(string.sub(word, 7), string.utf_sub(word, 7)); --> ?ago lago
--- or --
-print(word:sub(7), word:utf_sub(7));                 --> ?ago lago
+print(string.sub(word, 7), utf8.sub(word, 7)); --> ?ago lago
 ```
 
-### string.utf_reverse(this: string): string
+### utf8.reverse(text: string[, lax: boolean]): string
 
-Returns a copy of the given string with its characters reversed, but respecting the order in multi-byte codepoints.
+Returns a copy of the given `text` with its characters reversed, but respecting the order in multi-byte codepoints.
 
 **Example:**
 ```lua
 local word = 'Murciélago';
 -- Left is Lua bytes, right is Unicode codepoints
-print(string.reverse(word), string.utf_reverse(word)); --> ogal?icruM ogaléicruM
--- or --
-print(word:reverse(), word:utf_reverse());             --> ogal?icruM ogaléicruM
+print(string.reverse(word), utf8.reverse(word)); --> ogal?icruM ogaléicruM
 ```
 
-### string.utf_charAt(this: string, index: int): string
+### utf8.charat(text: string, index: int[, lax: boolean]): string
 
 Returns the character at a given position. Except it's a Unicode codepoint, so it could be one or more bytes.
 
@@ -239,7 +256,5 @@ Returns the character at a given position. Except it's a Unicode codepoint, so i
 ```lua
 local word = 'Murciélago';
 -- Left is Lua bytes, right is Unicode codepoints
-print(string.sub(word, 6, 6), string.utf_charAt(word, 6)); --> ? é
--- or --
-print(word:sub(6, 6), word:utf_charAt(6));                 --> ? é
+print(string.sub(word, 6, 6), utf8.charat(word, 6)); --> ? é
 ```

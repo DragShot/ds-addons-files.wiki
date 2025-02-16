@@ -2,10 +2,12 @@
 
 In order to install and play **Need for Madness Multiplayer: DS-addons pack**, you will need to have the [Java 8 runtime](https://www.java.com/download) installed and enabled on your computer. A proper installation of Java should let you start Java applications (**.jar** files) via a double-click, or by using the command `java -jar NfmM-DSaddons.jar` in the command prompt.
 
+> [!NOTE]
 > Java 11 has been tested to work with the game launcher, but versions from 11 onward are not intended for installation as part of your operative system anymore. If we targeted that version, we would bundle it with the download instead. Also, due to how it was originally coded, the game completely breaks past Java 8.
 
 With Java enabled and working, you may now download the [game launcher](https://dragshot.webcindario.com/software/files/NfmM-DSaddons.jar). This tool allows us to provide updates automatically each time you start the game. Updates usually take no more than a minute because of how the game has been built.
 
+> [!IMPORTANT]
 > Some browsers tend to show warnings about Java executables when you download them. In this case in particular you can disregard these warnings, since the inbuilt protection from Windows and Linux should be enough to make sure the launcher does not touch any files it's not meant to have access to. For more information, search about User-Access Control and SmartScreen.
 
 Once you've got the game launcher downloaded, open your downloads folder and double-click the file in order to start it. You will see the following window:
@@ -18,7 +20,8 @@ Here you will be offered two ways to setup NfmM DS-addons: a managed one (tradit
 
 Since you chose **Managed Installation**, you will be given an option to change the location where the game will be installed. By default it uses its own folder inside your user directory, which should be easy to reach from the start menu or file explorer. You can also enable the use of web proxies if any has been setup on your computer, and schedule an import of your data, cars and stages from an old installation of Need for Madness Multiplayer, if you ever played that before.
 
-> We recommend not to change the game's location since it guarantees no conflicts with your system's inbuilt protection. Also, some faulty Windows updates tend to erase the installation settings of DS-addons pack, so if you ever face this problem, it can be solved by simply running the managed installation setup again with all settings on default. The game launcher will simply pick up everything where you left it.
+> [!TIP]
+> Try not to change the game's location, since keeping it guarantees no conflicts with your system's inbuilt protection. Also, some faulty Windows updates tend to erase the installation settings of DS-addons pack, so if you ever face this problem, it can be solved by simply running the managed installation setup again with all settings on default. The game launcher will simply pick up everything where you left it.
 
 Once you've adjusted the settings to your liking, or left them as they were, click **OK** to save your settings and finish the installation. The game launcher will then start.
 
@@ -48,6 +51,7 @@ Regardless of the kind of installation you went through, you will find the follo
 
 ![Folder tree](https://github.com/DragShot/ds-addons-files/assets/21327307/6bc74630-f7d6-4bee-917b-1808cd2bd42d)
 
+> [!TIP]
 > Don't forget you can quickly reach this folder from the **Settings** window in the game launcher.
 
 - Inside **app/**, you will find the game's assets. They're just there for the game to work, so you don't need to touch them.

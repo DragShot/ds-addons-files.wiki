@@ -2,6 +2,7 @@
 
 These are made available through the `ld` object in the `onLoad()` callback, in order to load assets from your add-on.
 
+> [!NOTE]
 > Do **not** try to use these functions in places like `onUpdate()` or `onPaint()`, they will cause FPS hiccups if you do.
 
 ### registerFont(name: string, file: string)

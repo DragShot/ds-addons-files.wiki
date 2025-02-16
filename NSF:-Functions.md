@@ -1,12 +1,12 @@
 ## Resource functions
 
-Use these in `onLoad()` in order to load assets from your add-on.
+These are made available through the `ld` object in the `onLoad()` callback, in order to load assets from your add-on.
 
-> Do **not** use these functions in places like `onUpdate()` or `onPaint()`, they will cause FPS hiccups if you do.
+> Do **not** try to use these functions in places like `onUpdate()` or `onPaint()`, they will cause FPS hiccups if you do.
 
 ### registerFont(name: string, file: string)
 
-Loads a font file from `<add-on>/fonts/`. The supported extension is `.ttf`. Fonts added through this function can override any fonts available in the PC if their names are the same.
+Loads a font file from `<add-on>/fonts/`. The supported extension is `.ttf`. Fonts added through this function can override any fonts available in the PC if their names are the same, but this will only take effect for scripts of your addon.
 
 **Parameters:**
 
@@ -15,7 +15,7 @@ Loads a font file from `<add-on>/fonts/`. The supported extension is `.ttf`. Fon
 
 **Example:**
 ```lua
-registerFont('Michroma', 'michroma-regular');
+ld.registerFont('Michroma', 'michroma-regular');
 ```
 
 ### loadImage(file: string): Table
@@ -35,7 +35,7 @@ Loads an image file from `<add-on>/images/`. The supported extensions are `.png`
 
 **Example:**
 ```lua
-imgLap = loadImage('michroma_lap');
+imgLap = ld.loadImage('michroma_lap');
 ```
 
 ### loadImageSnap(file: string): Table
@@ -44,12 +44,14 @@ Does the same as `loadImage()`, but applies the color change of the current stag
 
 **Example:**
 ```lua
-imgLap = loadImageSnap('michroma_lap');
+imgLap = ld.loadImageSnap('michroma_lap');
 ```
 
 ## Painting functions
 
-You can use these in `paint()` and other callbacks related to frame rendering.
+These are made available through the `rd` object in the `onPaint()` and other callbacks where you can render stuff on screen.
+
+> Need for Madness works almost entirely with active rendering, so the order of your calls to these functions in your script determines what gets displayed on top of what. Any labels of text, images or shapes will be displayed on top of the ones that were drawn before them.
 
 ### setAlpha(alpha: number)
 
@@ -61,7 +63,7 @@ Applies an alpha composite on the paint operations made after this call, adding 
 
 **Example:**
 ```lua
-setAlpha(0.8);
+rd.setAlpha(0.8);
 ```
 
 ### undoAlpha()
@@ -70,9 +72,9 @@ Undoes the application of the alpha composite defined at `setAlpha()`. Call this
 
 **Example:**
 ```lua
-setAlpha(0.8);
+rd.setAlpha(0.8);
 --do something
-undoAlpha();
+rd.undoAlpha();
 ```
 
 ### setAntialias(enabled: boolean)
@@ -85,7 +87,7 @@ Enables antialiasing for text and shapes on screen, making them look smoother. A
 
 **Example:**
 ```lua
-setAntialias(true);
+rd.setAntialias(true);
 ```
 
 ### setTextAntialias(enabled: boolean)
@@ -98,7 +100,7 @@ Enables antialiasing for text on screen, making characters look smoother. Affect
 
 **Example:**
 ```lua
-setTextAntialias(false);
+rd.setTextAntialias(false);
 ```
 
 ### setShapeAntialias(enabled: boolean)
@@ -111,7 +113,7 @@ Enables antialiasing for shapes on screen, making lines look smoother. Affects s
 
 **Example:**
 ```lua
-setShapeAntialias(true);
+rd.setShapeAntialias(true);
 ```
 
 ### setClip(x: int, y: int, w: int, h: int)
@@ -125,7 +127,7 @@ Applies a rectangular clip to all paint operations made after this call, so they
 
 **Example:**
 ```lua
-setClip(610, 10, 198, 60);
+rd.setClip(610, 10, 198, 60);
 ```
 
 ### undoClip()
@@ -134,9 +136,9 @@ Undoes the application of the last clip defined at `setClip()`. Call this once y
 
 **Example:**
 ```lua
-setClip(610, 10, 198, 60);
+rd.setClip(610, 10, 198, 60);
 --do something
-undoClip();
+rd.undoClip();
 ```
 
 ### translate(x: int, y: int)
@@ -149,7 +151,7 @@ Applies an offset in position to all paint operations made after this call.
 
 **Example:**
 ```lua
-translate(610, 10);
+rd.translate(610, 10);
 ```
 
 ### undoTranslation()
@@ -158,9 +160,9 @@ Undoes the application of the last offset defined at `translate()`. Call this on
 
 **Example:**
 ```lua
-translate(610, 10);
+rd.translate(610, 10);
 --do something
-undoTranslation();
+rd.undoTranslation();
 ```
 
 ## Debugging functions
